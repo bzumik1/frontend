@@ -3580,6 +3580,10 @@ export class HaDataTable extends LitElement {
           margin-block: 2px;
           margin-left: calc(2px - var(--_pin-start, 0px));
           margin-inline-start: calc(2px - var(--_pin-start, 0px));
+          /* Right to left, margin-left and left are the end side's, so they
+             go back to the rule above's */
+          margin-inline-end: calc(var(--_pin-start, 0px) - var(--_pin-width));
+          inset-inline-end: auto;
         }
 
         @supports selector(:has(*)) {
@@ -3598,6 +3602,8 @@ export class HaDataTable extends LitElement {
             margin-inline-start: calc(
               var(--ha-border-width-md) - var(--_pin-start, 0px)
             );
+            margin-inline-end: calc(var(--_pin-start, 0px) - var(--_pin-width));
+            inset-inline-end: auto;
           }
         }
 
