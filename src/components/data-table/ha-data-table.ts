@@ -1222,7 +1222,7 @@ export class HaDataTable extends LitElement {
                         .keyFunction=${this._keyFunction}
                         .renderItem=${renderRow}
                         ${
-                          this._scrollEdges
+                          this._scrollEdges || this._pinMainColumn
                             ? this._scrollFade.target()
                             : nothing
                         }
@@ -3547,7 +3547,6 @@ export class HaDataTable extends LitElement {
           margin-inline-start: calc(-1 * var(--_pin-start, 0px));
           margin-inline-end: calc(var(--_pin-start, 0px) - var(--_pin-width));
           box-sizing: border-box;
-          pointer-events: none;
           background:
             linear-gradient(
               var(--_row-tint, transparent),
